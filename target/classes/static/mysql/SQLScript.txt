@@ -1,9 +1,0 @@
-CREATE DATABASE bankappdb;
-
-CREATE USER 'devsecops'@'localhost' IDENTIFIED BY 'Bankapp@123';
-
-GRANT ALL PRIVILEGES ON bankappdb.* TO 'devsecops'@'localhost';
-
-FLUSH PRIVILEGES;
-
-EXIT;
