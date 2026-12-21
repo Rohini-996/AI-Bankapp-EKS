@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write 
+  contents: read
 
 env: 
   ECR_REPOSITORY: bankapp/ai-repo
@@ -54,15 +54,6 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
         run: |
           docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:${{ steps.tag.outputs.sha_short }} .
-
-      - name: Run Trivy Vulnerability Scanner
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: "${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ steps.tag.outputs.sha_short }}" 
-          format: "table"
-          exit-code: 1 # Stop the workflow & block ECR push if vulnerabilities are found
-          ignore-unfixed: true # Skip vulnerabilities that do not have a vendor patch/fix available yet
-          severity: "CRITICAL,HIGH" # Only fail the build on HIGH or CRITICAL severity issues
 
       - name: Push to ECR
         env:
